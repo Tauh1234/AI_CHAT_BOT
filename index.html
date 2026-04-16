@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research AI • Explore & Discover</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="status-indicator">
+                    <div class="pulse-dot"></div>
+                    <span>Research AI Active</span>
+                </div>
+                <h1 class="logo">Research<span class="accent">AI</span></h1>
+                <button class="clear-btn" onclick="clearSession()">Reset</button>
+            </div>
+        </header>
+
+        <!-- Research Categories -->
+        <section class="categories-panel" id="categoriesPanel">
+             <h1 class="logo">Hello,<span class="accent">Sir</span></h1>
+            <div class="categories-grid">
+                <div class="category-card" data-category="environment" onclick="selectCategory('environment')">
+                    <div class="category-icon">🌍</div>
+                    <h3>Environment</h3>
+                    <p>Climate, ecosystems, conservation</p>
+                </div>
+                
+                <div class="category-card" data-category="space" onclick="selectCategory('space')">
+                    <div class="category-icon">🚀</div>
+                    <h3>Space</h3>
+                    <p>Astronomy, exploration, cosmos</p>
+                </div>
+                
+                <div class="category-card" data-category="animals" onclick="selectCategory('animals')">
+                    <div class="category-icon">🦋</div>
+                
+                    <h3>Animals</h3>
+                    <p>Wildlife, behavior, biology</p>
+                </div>
+                
+                <div class="category-card" data-category="technology" onclick="selectCategory('technology')">
+                    <div class="category-icon">⚡</div>
+                    <h3>Technology</h3>
+                    <p>Innovation, AI, future tech</p>
+                </div>
+                
+                <div class="category-card" data-category="history" onclick="selectCategory('history')">
+                    <div class="category-icon">📜</div>
+                    <h3>History</h3>
+                    <p>Ancient civilizations, events</p>
+                </div>
+                
+                <div class="category-card" data-category="science" onclick="selectCategory('science')">
+                    <div class="category-icon">🔬</div>
+                    <h3>Science</h3>
+                    <p>Physics, chemistry, discovery</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chat Interface -->
+        <main class="chat-container" id="chatContainer">
+            <div class="chat-header">
+                <div class="selected-category" id="selectedCategory">
+                    <span class="category-badge">General Research</span>
+                    <button class="change-category-btn" onclick="showCategories()">Change Topic</button>
+                </div>
+            </div>
+            
+            <div class="messages-area" id="messagesArea">
+                <div class="welcome-message">
+                    <h2>Ready to Explore</h2>
+                    <p>Choose a research category above or ask me anything directly.</p>
+                </div>
+            </div>
+            
+            <div class="input-section">
+                <div class="quick-prompts" id="quickPrompts"></div>
+                <div class="input-container">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="What would you like to research today?"
+                        rows="1"
+                        onkeydown="handleInputKeydown(event)"
+                        oninput="autoResizeInput(this)"></textarea>
+                    <button class="send-button" onclick="sendMessage()" id="sendButton">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22,2 15,22 11,13 2,9 22,2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+                <div class="input-hint">
+                    Press Enter to send • Shift+Enter for new line
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
